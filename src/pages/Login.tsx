@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const validate = () => {
     if (!email || !password) {
@@ -32,6 +34,8 @@ const Login: React.FC = () => {
         .post("http://localhost:3000/api/auth/login", { email, password })
         .then((response) => {
           console.log(response.data);
+          toast.success("Login successful");
+          navigate("/homepage");
         })
         .catch((error) => {
           toast.error(error.response.data.message || "Login failed");
