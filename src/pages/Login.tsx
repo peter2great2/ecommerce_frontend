@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -26,9 +28,14 @@ const Login: React.FC = () => {
     setError(null);
     try {
       await new Promise((res) => setTimeout(res, 800));
-      console.log("signed in", { email });
-    } catch {
-      setError("Failed to sign in. Try again.");
+      await axios
+        .post("http://localhost:3000/api/auth/login", { email, password })
+        .then((response) => {
+          console.log(response.data);
+        })
+        .catch((error) => {
+          toast.error(error.response.data.message || "Login failed");
+        });
     } finally {
       setLoading(false);
     }
