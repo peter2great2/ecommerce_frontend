@@ -1,14 +1,15 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import { useUser } from "../context/useUser";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
+  const { login, loading: userLoading } = useUser();
+  const loading = userLoading;
 
   const validate = () => {
     if (!email || !password) {
@@ -26,22 +27,15 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    setLoading(true);
     setError(null);
     try {
-      await new Promise((res) => setTimeout(res, 800));
-      await axios
-        .post("http://localhost:3000/api/auth/login", { email, password })
-        .then((response) => {
-          console.log(response.data);
-          toast.success("Login successful");
-          navigate("/homepage");
-        })
-        .catch((error) => {
-          toast.error(error.response.data.message || "Login failed");
-        });
-    } finally {
-      setLoading(false);
+      await login(email, password);
+      toast.success("Login successful");
+      navigate("/homepage");
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Login failed";
+      setError(errorMessage);
+      toast.error(errorMessage);
     }
   };
 
@@ -49,10 +43,10 @@ const Login: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 px-4">
       <div className="max-w-4xl w-full bg-white shadow-lg rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
         {/* Left: Promo / Illustration */}
-        <div className="hidden md:flex flex-col justify-center p-10 bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white">
+        <div className="hidden md:flex flex-col justify-center p-10 bg-gradient-to-r from-orange-500 to-red-500  text-white">
           <div className="mb-6">
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Welcome back to Shoply
+              Welcome back to ShopHub
             </h2>
             <p className="mt-3 text-indigo-100/90 max-w-xs">
               Discover curated deals and fast checkout. Sign in to continue your
@@ -91,7 +85,7 @@ const Login: React.FC = () => {
             <div>
               <h3 className="text-xl font-semibold">Sign in to your account</h3>
               <p className="text-sm text-gray-500">
-                Enter your details to continue to Shoply
+                Enter your details to continue to ShopHub
               </p>
             </div>
           </div>
@@ -234,10 +228,10 @@ const Login: React.FC = () => {
           </form>
 
           <p className="mt-6 text-center text-sm text-gray-500">
-            New to Shoply?{" "}
-            <a href="#" className="text-indigo-600 hover:underline">
+            New to ShopHub?{" "}
+            <Link to="/register" className="text-orange-600 hover:underline">
               Create an account
-            </a>
+            </Link>
           </p>
         </div>
       </div>

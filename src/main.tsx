@@ -4,11 +4,20 @@ import "./index.css";
 import App from "./App.tsx";
 import { ToastContainer } from "react-toastify";
 import { BrowserRouter } from "react-router-dom";
+import { UserProvider } from "./context/userProvider.tsx";
+import { CartProvider } from "./context/cartProvider.tsx";
+import { WishlistProvider } from "./context/wishlistProvider.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <UserProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <App />
+          </WishlistProvider>
+        </CartProvider>
+      </UserProvider>
     </BrowserRouter>
     <ToastContainer />
   </StrictMode>
