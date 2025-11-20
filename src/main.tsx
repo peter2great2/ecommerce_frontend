@@ -9,7 +9,7 @@ import { CartProvider } from "./context/cartProvider.tsx";
 import { WishlistProvider } from "./context/wishlistProvider.tsx";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
+  <div>
     <BrowserRouter>
       <UserProvider>
         <CartProvider>
@@ -20,5 +20,5 @@ createRoot(document.getElementById("root")!).render(
       </UserProvider>
     </BrowserRouter>
     <ToastContainer />
-  </StrictMode>
+  </div>
 );

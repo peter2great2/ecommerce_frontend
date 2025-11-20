@@ -114,7 +114,7 @@ const Header: React.FC = () => {
                   ) : user ? (
                     <span>Hello, {user.username || user.firstName}</span>
                   ) : (
-                    <a>Sign in</a>
+                    <span>Sign in</span>
                   )}
                 </div>
               </Link>

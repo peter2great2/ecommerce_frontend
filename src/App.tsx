@@ -8,15 +8,6 @@ import axios from "axios";
 import CartPage from "./pages/CartPage";
 
 function App() {
-  const fetchData = async () => {
-    await axios
-      .get("http://localhost:3000/api/products/all")
-      .then((users) => {
-        console.log(users);
-      })
-      .catch((err) => console.log(err));
-  };
-  fetchData();
   return (
     <div className="App">
       <Routes>

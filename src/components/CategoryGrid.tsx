@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import sample2 from "../assets/sample2.jpg";
+// import axios from "axios";
 
 interface Category {
   id: number;

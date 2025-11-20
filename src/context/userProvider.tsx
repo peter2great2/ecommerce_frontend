@@ -46,7 +46,7 @@ export function UserProvider({ children }: UserProviderProps) {
         );
 
         await setUser(response.data);
-        console.log("User profile fetched:", response.data);
+        // console.log("User profile fetched:", response.data);
       } catch (err) {
         console.error("Failed to fetch user profile:", err);
         if (axios.isAxiosError(err)) {
@@ -80,7 +80,7 @@ export function UserProvider({ children }: UserProviderProps) {
         { withCredentials: true }
       );
 
-      console.log("Login response:", response.data);
+      // console.log("Login response:", response.data);
 
       // Extract token from response (adjust based on your backend structure)
       const token = response.data.token || response.data.accessToken;
@@ -102,7 +102,7 @@ export function UserProvider({ children }: UserProviderProps) {
         }
       );
 
-      console.log("User profile fetched after login:", profileResponse.data);
+      // console.log("User profile fetched after login:", profileResponse.data);
       setUser(profileResponse.data);
     } catch (err) {
       if (axios.isAxiosError(err)) {
