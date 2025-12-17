@@ -18,16 +18,13 @@ const getAuthHeaders = () => {
 const normalizeCartItems = (backendItems: any[]): CartItem[] => {
   if (!Array.isArray(backendItems)) return [];
 
-  console.log("Normalizing cart items:", backendItems);
+  console.log("Normalizing cart items:");
 
   return backendItems.map((item: any) => {
-    console.log("Processing item:", item);
+    console.log("Processing item:");
 
     // Handle if product is populated vs just an ID
     const product = item.product || item;
-
-    console.log("Product data:", product);
-
     const normalized = {
       id: product._id || product.id || item.productId || item._id,
       name: product.name || item.name || "Unknown Product",
@@ -48,7 +45,7 @@ const normalizeCartItems = (backendItems: any[]): CartItem[] => {
       originalPrice: product.originalPrice || item.originalPrice,
     };
 
-    console.log("Normalized item:", normalized);
+    console.log("Normalized item:");
     return normalized;
   });
 };
@@ -81,8 +78,6 @@ export function CartProvider({ children }: CartProviderProps) {
           headers: getAuthHeaders(),
           withCredentials: true,
         });
-
-        console.log("Cart fetched:", response.data);
 
         let items = [];
         if (response.data && Array.isArray(response.data)) {

@@ -30,7 +30,6 @@ const Homepage: React.FC = () => {
         .get("http://localhost:3000/api/products/all")
         .then((response) => {
           setProduct(response.data.products);
-          console.log(response.data.products[0]);
         });
     } catch (error) {
       console.error("Error fetching products:", error);
