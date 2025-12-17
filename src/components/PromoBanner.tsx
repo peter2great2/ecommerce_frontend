@@ -8,26 +8,27 @@ const PromoBanner: React.FC = () => {
 
   return (
     <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white relative">
-      <div className="max-w-7xl mx-auto px-4 py-3">
-        <div className="flex items-center justify-center space-x-3">
-          <FiPercent className="text-xl animate-pulse" />
-          <p className="text-center font-semibold">
+      <div className="max-w-7xl mx-auto px-8 sm:px-10 md:px-4 py-2 sm:py-3">
+        <div className="flex items-center justify-center space-x-2 sm:space-x-3">
+          <FiPercent className="text-sm sm:text-base md:text-xl animate-pulse hidden sm:block" />
+          <p className="text-center text-xs sm:text-sm md:text-base font-medium sm:font-semibold">
             <span className="hidden sm:inline">🎉 New Year Sale: </span>
             <span className="text-yellow-200">Up to 75% OFF</span> on
             Electronics & Fashion
-            <span className="hidden sm:inline">
+            <span className="hidden md:inline">
               {" "}
               | Free shipping on orders $35+
             </span>
           </p>
-          <FiPercent className="text-xl animate-pulse" />
+          <FiPercent className="text-sm sm:text-base md:text-xl animate-pulse hidden sm:block" />
         </div>
       </div>
       <button
         onClick={() => setIsVisible(false)}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-200 transition-colors"
+        className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-200 transition-colors p-1"
+        aria-label="Close banner"
       >
-        <FiX className="text-lg" />
+        <FiX className="text-base sm:text-lg" />
       </button>
     </div>
   );

@@ -24,22 +24,28 @@ const Header: React.FC = () => {
       <PromoBanner />
       <header className="bg-gray-900 text-white sticky top-0 z-50">
         {/* Top bar */}
-        <div className="bg-gray-800 text-sm py-2">
-          <div className="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center gap-y-2">
-            <div className="flex flex-wrap items-center gap-2 text-center md:text-left">
-              <span className="whitespace-nowrap">
+        <div className="bg-gray-800 text-xs sm:text-sm py-2">
+          <div className="max-w-7xl mx-auto px-2 sm:px-4 flex flex-wrap justify-between items-center gap-y-2">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-center md:text-left w-full sm:w-auto justify-center sm:justify-start">
+              <span className="whitespace-nowrap text-[10px] sm:text-xs md:text-sm">
                 Free shipping on orders over $35
               </span>
               <span className="hidden sm:inline">|</span>
-              <span className="whitespace-nowrap">
+              <span className="whitespace-nowrap hidden md:inline text-[10px] sm:text-xs md:text-sm">
                 Customer Service: +2349137165829
               </span>
             </div>
-            <div className="flex space-x-4">
-              <Link to="/account" className="hover:text-orange-500">
+            <div className="hidden sm:flex space-x-2 sm:space-x-4 text-xs sm:text-sm">
+              <Link
+                to="/account"
+                className="hover:text-orange-500 whitespace-nowrap"
+              >
                 Your Account
               </Link>
-              <Link to="/orders" className="hover:text-orange-500">
+              <Link
+                to="/orders"
+                className="hover:text-orange-500 whitespace-nowrap"
+              >
                 Returns & Orders
               </Link>
             </div>
@@ -47,18 +53,23 @@ const Header: React.FC = () => {
         </div>
 
         {/* Main header */}
-        <div className="max-w-7xl mx-auto px-4 py-3">
-          <div className="flex items-center justify-between flex-wrap">
+        <div className="max-w-7xl mx-auto px-2 sm:px-4 py-2 sm:py-3">
+          <div className="flex items-center justify-between gap-2">
             {/* Logo */}
-            <Link to="/homepage" className="flex items-center space-x-2">
-              <div className="text-2xl font-bold text-orange-500">ShopHub</div>
-              <div className="text-xs text-gray-300">.com</div>
+            <Link
+              to="/homepage"
+              className="flex items-center space-x-1 sm:space-x-2 flex-shrink-0"
+            >
+              <div className="text-lg sm:text-xl md:text-2xl font-bold text-orange-500">
+                ShopHub
+              </div>
+              <div className="text-[10px] sm:text-xs text-gray-300">.com</div>
             </Link>
 
             {/* Search Bar (hidden on small screens) */}
-            <div className="hidden md:flex flex-1 max-w-2xl mx-8">
+            <div className="hidden md:flex flex-1 max-w-xl lg:max-w-2xl mx-4 lg:mx-8">
               <div className="relative flex w-full">
-                <select className="bg-gray-100 text-gray-900 px-3 py-2 rounded-l-md border-r border-gray-300 focus:outline-none">
+                <select className="bg-gray-100 text-gray-900 px-2 lg:px-3 py-2 text-xs lg:text-sm rounded-l-md border-r border-gray-300 focus:outline-none">
                   <option>All</option>
                   <option>Electronics</option>
                   <option>Clothing</option>
@@ -68,29 +79,29 @@ const Header: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Search products..."
-                  className="flex-1 px-4 py-2 text-gray-900 focus:outline-none rounded-none"
+                  className="flex-1 px-2 lg:px-4 py-2 text-sm lg:text-base text-gray-900 focus:outline-none rounded-none"
                 />
-                <button className="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-r-md transition-colors">
-                  <FiSearch className="text-white" />
+                <button className="bg-orange-500 hover:bg-orange-600 px-3 lg:px-4 py-2 rounded-r-md transition-colors">
+                  <FiSearch className="text-white text-lg lg:text-xl" />
                 </button>
               </div>
             </div>
 
             {/* Mobile search toggle (visible on small screens) */}
-            <div className="md:hidden flex-1 px-4">
+            <div className="md:hidden flex-1 max-w-[200px] sm:max-w-xs px-2 sm:px-4">
               {isSearchOpen ? (
                 <div className="w-full">
                   <div className="relative flex">
-                    <select className="bg-white text-gray-900 px-3 py-2 rounded-l-md border-r border-gray-300 focus:outline-none">
+                    <select className="bg-white text-gray-900 px-2 py-1.5 sm:py-2 text-xs rounded-l-md border-r border-gray-300 focus:outline-none">
                       <option>All</option>
                     </select>
                     <input
                       type="text"
-                      placeholder="Search products..."
-                      className="flex-1 px-4 py-2 text-gray-900 focus:outline-none"
+                      placeholder="Search..."
+                      className="flex-1 px-2 py-1.5 sm:py-2 text-xs sm:text-sm text-gray-900 focus:outline-none"
                     />
-                    <button className="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-r-md transition-colors">
-                      <FiSearch className="text-white" />
+                    <button className="bg-orange-500 hover:bg-orange-600 px-2 sm:px-3 py-1.5 sm:py-2 rounded-r-md transition-colors">
+                      <FiSearch className="text-white text-sm sm:text-base" />
                     </button>
                   </div>
                 </div>
@@ -98,29 +109,33 @@ const Header: React.FC = () => {
             </div>
 
             {/* Right side icons */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4">
               {/* Mobile search icon */}
               <button
                 onClick={() => setIsSearchOpen((s) => !s)}
-                className="md:hidden p-2 text-gray-200 hover:text-orange-500"
+                className="md:hidden p-1 sm:p-2 text-gray-200 hover:text-orange-500"
                 aria-label="Open search"
               >
-                <FiSearch className="text-xl" />
+                <FiSearch className="text-lg sm:text-xl" />
               </button>
 
               <Link
                 to="/wishlist"
-                className="flex flex-col items-center hover:text-orange-500 transition-colors"
+                className="hidden sm:flex flex-col items-center hover:text-orange-500 transition-colors"
               >
-                <FiUserX className="text-xl" />
-                <span className="text-xs hidden sm:block">Admin</span>
+                <FiUserX className="text-lg sm:text-xl" />
+                <span className="text-[10px] sm:text-xs hidden md:block">
+                  Admin
+                </span>
               </Link>
               <Link
                 to="/wishlist"
                 className="flex flex-col items-center hover:text-orange-500 transition-colors"
               >
-                <FiHeart className="text-xl" />
-                <span className="text-xs hidden sm:block">Wishlist</span>
+                <FiHeart className="text-lg sm:text-xl" />
+                <span className="text-[10px] sm:text-xs hidden md:block">
+                  Wishlist
+                </span>
               </Link>
 
               <Link
@@ -129,14 +144,14 @@ const Header: React.FC = () => {
               >
                 <div className="flex flex-col items-center">
                   <div className="relative">
-                    <FiShoppingCart className="text-2xl" />
+                    <FiShoppingCart className="text-xl sm:text-2xl" />
                     {totalItems > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                      <span className="absolute -top-1.5 sm:-top-2 -right-1.5 sm:-right-2 bg-orange-500 text-white text-[10px] sm:text-xs rounded-full h-4 w-4 sm:h-5 sm:w-5 flex items-center justify-center font-medium">
                         {totalItems}
                       </span>
                     )}
                   </div>
-                  <span className="text-xs font-semibold hidden sm:block">
+                  <span className="text-[10px] sm:text-xs font-semibold hidden md:block">
                     Cart
                   </span>
                 </div>
@@ -145,18 +160,21 @@ const Header: React.FC = () => {
                 to="/login"
                 className="flex flex-col items-center hover:text-orange-500 transition-colors"
               >
-                <FiUser className="text-xl" />
-                <div className="text-xs">
+                <FiUser className="text-lg sm:text-xl" />
+                <div className="text-[10px] sm:text-xs">
                   {loading ? (
-                    <span>Loading...</span>
+                    <span className="hidden sm:inline">Loading...</span>
                   ) : user ? (
-                    <span className="hidden sm:inline">
+                    <span className="hidden md:inline truncate max-w-[60px]">
                       Hello, {user.username || user.firstName}
                     </span>
                   ) : (
-                    <span className="hidden sm:inline">Sign in</span>
+                    <span className="hidden md:inline">Sign in</span>
                   )}
-                  <span className="sm:hidden text-xs" aria-hidden>
+                  <span
+                    className="md:hidden text-[10px] sm:text-xs"
+                    aria-hidden
+                  >
                     Account
                   </span>
                 </div>
@@ -167,56 +185,57 @@ const Header: React.FC = () => {
 
         {/* Navigation Menu */}
         <nav className="bg-gray-800 border-t border-gray-700">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex items-center space-x-8 py-2">
+          <div className="max-w-7xl mx-auto px-2 sm:px-4">
+            <div className="flex items-center space-x-4 sm:space-x-6 lg:space-x-8 py-2 overflow-x-auto scrollbar-hide">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="flex items-center space-x-1 hover:text-orange-500 transition-colors"
+                className="flex items-center space-x-1 hover:text-orange-500 transition-colors whitespace-nowrap text-xs sm:text-sm"
               >
                 <FiMenu />
-                <span>All Categories</span>
+                <span className="hidden sm:inline">All Categories</span>
+                <span className="sm:hidden">Menu</span>
               </button>
 
-              <div className="hidden md:flex space-x-8">
+              <div className="hidden lg:flex space-x-6 xl:space-x-8 text-sm">
                 <Link
                   to="/deals"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-orange-500 transition-colors whitespace-nowrap"
                 >
                   Today's Deals
                 </Link>
                 <Link
                   to="/electronics"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-orange-500 transition-colors whitespace-nowrap"
                 >
                   Electronics
                 </Link>
                 <Link
                   to="/fashion"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-orange-500 transition-colors whitespace-nowrap"
                 >
                   Fashion
                 </Link>
                 <Link
                   to="/home"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-orange-500 transition-colors whitespace-nowrap"
                 >
                   Home & Kitchen
                 </Link>
                 <Link
                   to="/books"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-orange-500 transition-colors whitespace-nowrap"
                 >
                   Books
                 </Link>
                 <Link
                   to="/sports"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-orange-500 transition-colors whitespace-nowrap"
                 >
                   Sports
                 </Link>
                 <Link
                   to="/automotive"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-orange-500 transition-colors whitespace-nowrap"
                 >
                   Automotive
                 </Link>
@@ -227,42 +246,55 @@ const Header: React.FC = () => {
 
         {/* Mobile Categories Menu */}
         {isMenuOpen && (
-          <div className="md:hidden bg-gray-700 border-t border-gray-600">
-            <div className="max-w-7xl mx-auto px-4 py-4">
-              <div className="grid grid-cols-2 gap-2">
+          <div className="lg:hidden bg-gray-700 border-t border-gray-600">
+            <div className="max-w-7xl mx-auto px-2 sm:px-4 py-3 sm:py-4">
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                <Link
+                  to="/deals"
+                  className="hover:text-orange-500 transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Today's Deals
+                </Link>
                 <Link
                   to="/electronics"
                   className="hover:text-orange-500 transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   Electronics
                 </Link>
                 <Link
                   to="/fashion"
                   className="hover:text-orange-500 transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   Fashion
                 </Link>
                 <Link
                   to="/home"
                   className="hover:text-orange-500 transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   Home & Kitchen
                 </Link>
                 <Link
                   to="/books"
                   className="hover:text-orange-500 transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   Books
                 </Link>
                 <Link
                   to="/sports"
                   className="hover:text-orange-500 transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   Sports
                 </Link>
                 <Link
                   to="/automotive"
                   className="hover:text-orange-500 transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   Automotive
                 </Link>

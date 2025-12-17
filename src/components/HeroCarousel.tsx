@@ -59,7 +59,7 @@ const HeroCarousel: React.FC = () => {
   };
 
   return (
-    <div className="relative h-64 md:h-96 lg:h-[700px] object-contain overflow-hidden bg-gray-200">
+    <div className="relative h-48 sm:h-64 md:h-80 lg:h-96 xl:h-[500px] 2xl:h-[600px] object-contain overflow-hidden bg-gray-200">
       {/* Slides */}
       {slides.map((slide, index) => (
         <div
@@ -77,15 +77,15 @@ const HeroCarousel: React.FC = () => {
             style={{ backgroundImage: `url(${slide.image})` }}
           >
             <div className="absolute inset-0 bg-opacity-30"></div>
-            <div className="relative h-full flex items-center justify-center">
-              <div className="text-center text-white max-w-2xl px-4">
-                <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
+            <div className="relative h-full flex items-center justify-center px-4 sm:px-6">
+              <div className="text-center text-white max-w-xs sm:max-w-xl md:max-w-2xl">
+                <h1 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-2 sm:mb-3 md:mb-4">
                   {slide.title}
                 </h1>
-                <p className="text-lg md:text-xl lg:text-2xl mb-8">
+                <p className="text-xs sm:text-sm md:text-lg lg:text-xl xl:text-2xl mb-4 sm:mb-6 md:mb-8">
                   {slide.subtitle}
                 </p>
-                <button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-md text-lg font-semibold transition-colors duration-200">
+                <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base lg:text-lg rounded-md font-semibold transition-colors duration-200">
                   {slide.buttonText}
                 </button>
               </div>
@@ -97,24 +97,24 @@ const HeroCarousel: React.FC = () => {
       {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full transition-all duration-200"
+        className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full p-1 sm:p-2 transition-all duration-200"
       >
-        <FiChevronLeft className="text-2xl" fill="red" size={45} />
+        <FiChevronLeft className="text-lg sm:text-xl md:text-2xl" size={24} />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white  rounded-full transition-all duration-200"
+        className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full p-1 sm:p-2 transition-all duration-200"
       >
-        <FiChevronRight className="text-2xl" fill="red" size={45} />
+        <FiChevronRight className="text-lg sm:text-xl md:text-2xl" size={24} />
       </button>
 
       {/* Indicators */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+      <div className="absolute bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-1.5 sm:space-x-2">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-200 ${
+            className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-200 ${
               index === currentSlide ? "bg-white" : "bg-white bg-opacity-50"
             }`}
           />

@@ -40,25 +40,25 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 px-4">
-      <div className="max-w-4xl w-full bg-white shadow-lg rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 px-4 py-8 sm:py-12">
+      <div className="max-w-4xl w-full bg-white shadow-lg rounded-xl sm:rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
         {/* Left: Promo / Illustration */}
-        <div className="hidden md:flex flex-col justify-center p-10 bg-gradient-to-r from-orange-500 to-red-500  text-white">
+        <div className="hidden md:flex flex-col justify-center p-6 lg:p-10 bg-gradient-to-r from-orange-500 to-red-500 text-white">
           <div className="mb-6">
-            <h2 className="text-3xl font-extrabold tracking-tight">
+            <h2 className="text-2xl lg:text-3xl font-extrabold tracking-tight">
               Welcome back to ShopHub
             </h2>
-            <p className="mt-3 text-indigo-100/90 max-w-xs">
+            <p className="mt-3 text-indigo-100/90 text-sm lg:text-base max-w-xs">
               Discover curated deals and fast checkout. Sign in to continue your
               shopping journey.
             </p>
           </div>
           <div className="mt-auto">
-            <div className="w-48 h-48 rounded-xl bg-white/10 flex items-center justify-center">
+            <div className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-xl bg-white/10 flex items-center justify-center">
               {/* simple cart icon */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-20 h-20 text-white/90"
+                className="w-16 h-16 sm:w-18 sm:h-18 lg:w-20 lg:h-20 text-white/90"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -77,22 +77,24 @@ const Login: React.FC = () => {
         </div>
 
         {/* Right: Form */}
-        <div className="p-8 md:p-12">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold">
+        <div className="p-6 sm:p-8 md:p-10 lg:p-12">
+          <div className="mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-sm sm:text-base">
               S
             </div>
             <div>
-              <h3 className="text-xl font-semibold">Sign in to your account</h3>
-              <p className="text-sm text-gray-500">
+              <h3 className="text-lg sm:text-xl font-semibold">
+                Sign in to your account
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-500">
                 Enter your details to continue to ShopHub
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
             {error && (
-              <div className="text-sm text-red-700 bg-red-50 border border-red-100 rounded-md px-3 py-2">
+              <div className="text-xs sm:text-sm text-red-700 bg-red-50 border border-red-100 rounded-md px-3 py-2">
                 {error}
               </div>
             )}
@@ -100,7 +102,7 @@ const Login: React.FC = () => {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-gray-700"
+                className="block text-xs sm:text-sm font-medium text-gray-700"
               >
                 Email
               </label>
@@ -111,7 +113,7 @@ const Login: React.FC = () => {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-gray-200 px-4 py-3 shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                className="mt-1 block w-full rounded-lg sm:rounded-xl border border-gray-200 px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
                 placeholder="you@company.com"
                 aria-invalid={!!error}
               />
@@ -121,11 +123,14 @@ const Login: React.FC = () => {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="password"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-xs sm:text-sm font-medium text-gray-700"
                 >
                   Password
                 </label>
-                <a href="#" className="text-sm text-indigo-600 hover:underline">
+                <a
+                  href="#"
+                  className="text-xs sm:text-sm text-indigo-600 hover:underline"
+                >
                   Forgot?
                 </a>
               </div>
@@ -136,7 +141,7 @@ const Login: React.FC = () => {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-gray-200 px-4 py-3 shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+                className="mt-1 block w-full rounded-lg sm:rounded-xl border border-gray-200 px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
                 placeholder="Enter your password"
               />
             </div>
@@ -144,7 +149,7 @@ const Login: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 text-white px-4 py-3 font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg sm:rounded-xl bg-indigo-600 text-white px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-60"
             >
               {loading ? (
                 <svg
@@ -172,20 +177,22 @@ const Login: React.FC = () => {
               )}
             </button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <div className="flex-1 h-px bg-gray-200" />
-              <div className="text-sm text-gray-400">or continue with</div>
+              <div className="text-xs sm:text-sm text-gray-400">
+                or continue with
+              </div>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
               <button
                 type="button"
-                className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 hover:bg-gray-50"
+                className="flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl border border-gray-200 px-2 sm:px-4 py-2 sm:py-3 hover:bg-gray-50"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   viewBox="0 0 533.5 544.3"
                 >
                   <path
@@ -205,16 +212,16 @@ const Login: React.FC = () => {
                     d="M272 109.2c39 0 74.1 13.4 101.7 39.5l76.2-76.2C406.8 24 345 0 272 0 167.5 0 74.6 58.7 29.5 146.1l89.9 70.6C140.8 156.9 201 109.2 272 109.2z"
                   />
                 </svg>
-                <span className="text-sm font-medium">Google</span>
+                <span className="text-xs sm:text-sm font-medium">Google</span>
               </button>
 
               <button
                 type="button"
-                className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 hover:bg-gray-50"
+                className="flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl border border-gray-200 px-2 sm:px-4 py-2 sm:py-3 hover:bg-gray-50"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-5 h-5 text-blue-600"
+                  className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600"
                   viewBox="0 0 24 24"
                 >
                   <path
@@ -222,14 +229,17 @@ const Login: React.FC = () => {
                     d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 5 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.41c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.76-1.61 1.54v1.85h2.74l-.44 2.89h-2.3V21.9C18.34 21.13 22 17 22 12z"
                   />
                 </svg>
-                <span className="text-sm font-medium">Facebook</span>
+                <span className="text-xs sm:text-sm font-medium">Facebook</span>
               </button>
             </div>
           </form>
 
-          <p className="mt-6 text-center text-sm text-gray-500">
+          <p className="mt-4 sm:mt-6 text-center text-xs sm:text-sm text-gray-500">
             New to ShopHub?{" "}
-            <Link to="/register" className="text-orange-600 hover:underline">
+            <Link
+              to="/register"
+              className="text-orange-600 hover:underline font-medium"
+            >
               Create an account
             </Link>
           </p>

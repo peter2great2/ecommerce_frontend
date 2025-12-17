@@ -72,36 +72,36 @@ const CategoryGrid: React.FC = () => {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-12">
-      <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 md:py-12">
+      <div className="text-center mb-6 sm:mb-8">
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1 sm:mb-2">
           Shop by Category
         </h2>
-        <p className="text-gray-600">
+        <p className="text-sm sm:text-base text-gray-600">
           Discover millions of products across these popular categories
         </p>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
         {categories.map((category) => (
           <Link
             key={category.id}
             to={category.link}
-            className="group bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden"
+            className="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
           >
             <div className="relative overflow-hidden">
               <img
                 src={category.image}
                 alt={category.name}
-                className="w-full h-40 object-cover group-hover:scale-110 transition-transform duration-300"
+                className="w-full h-28 sm:h-32 md:h-40 object-cover group-hover:scale-110 transition-transform duration-300"
               />
-              <div className="absolute inset-0  bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
+              <div className="absolute inset-0 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
             </div>
-            <div className="p-4 text-center">
-              <h3 className="font-semibold text-gray-900 group-hover:text-orange-600 transition-colors">
+            <div className="p-3 sm:p-4 text-center">
+              <h3 className="text-sm sm:text-base font-semibold text-gray-900 group-hover:text-orange-600 transition-colors">
                 {category.name}
               </h3>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">
                 {category.itemCount.toLocaleString()} items
               </p>
             </div>

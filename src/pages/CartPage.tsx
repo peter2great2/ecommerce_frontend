@@ -30,17 +30,17 @@ const CartPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50">
         <Header />
-        <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-          <FiShoppingBag className="text-6xl text-gray-400 mx-auto mb-4" />
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+        <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 md:py-16 text-center">
+          <FiShoppingBag className="text-4xl sm:text-5xl md:text-6xl text-gray-400 mx-auto mb-4" />
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
             Your cart is empty
           </h1>
-          <p className="text-gray-600 mb-8">
+          <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">
             Looks like you haven't added anything to your cart yet.
           </p>
           <button
             onClick={handleContinueShopping}
-            className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-md text-lg font-semibold transition-colors"
+            className="bg-orange-500 hover:bg-orange-600 text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-md text-base sm:text-lg font-semibold transition-colors"
           >
             Start Shopping
           </button>
@@ -54,86 +54,97 @@ const CartPage: React.FC = () => {
     <div className="min-h-screen bg-gray-50">
       <Header />
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 md:py-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-6 md:mb-8">
+          Shopping Cart
+        </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow-md overflow-hidden">
               {cartItems.map((item) => (
                 <div
                   key={item.id}
-                  className="border-b border-gray-200 p-6 last:border-b-0"
+                  className="border-b border-gray-200 p-3 sm:p-4 md:p-6 last:border-b-0"
                 >
-                  <div className="flex items-center space-x-4">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
                     {/* Product Image */}
                     {item.image ? (
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-20 h-20 object-cover rounded-md"
+                        className="w-full sm:w-20 md:w-24 h-32 sm:h-20 md:h-24 object-contain rounded-md flex-shrink-0"
                       />
                     ) : (
-                      <div className="w-20 h-20 bg-gray-200 rounded-md flex items-center justify-center">
+                      <div className="w-full sm:w-20 md:w-24 h-32 sm:h-20 md:h-24 bg-gray-200 rounded-md flex items-center justify-center flex-shrink-0">
                         <span className="text-gray-400 text-xs">No Image</span>
                       </div>
                     )}
 
-                    {/* Product Details */}
-                    <div className="flex-1">
-                      <h3 className="text-lg font-medium text-gray-900 mb-1">
-                        {item.name}
-                      </h3>
-                      <p className="text-gray-600 mb-2">
-                        ${item.price.toFixed(2)} each
-                      </p>
-                      {!item.inStock && (
-                        <p className="text-red-600 text-sm font-medium">
-                          Out of Stock
-                        </p>
-                      )}
-                    </div>
+                    {/* Product Details & Actions Container */}
+                    <div className="flex-1 w-full sm:w-auto">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                        {/* Product Details */}
+                        <div className="flex-1">
+                          <h3 className="text-base sm:text-lg font-medium text-gray-900 mb-1">
+                            {item.name}
+                          </h3>
+                          <p className="text-sm sm:text-base text-gray-600 mb-2">
+                            ${item.price.toFixed(2)} each
+                          </p>
+                          {!item.inStock && (
+                            <p className="text-red-600 text-xs sm:text-sm font-medium">
+                              Out of Stock
+                            </p>
+                          )}
+                        </div>
 
-                    {/* Quantity Controls */}
-                    <div className="flex items-center space-x-3">
-                      <button
-                        onClick={() =>
-                          updateQuantity(item.id, item.quantity - 1)
-                        }
-                        className="p-1 hover:bg-gray-100 rounded-md transition-colors"
-                        disabled={!item.inStock}
-                      >
-                        <FiMinus className="text-gray-600" />
-                      </button>
-                      <span className="w-8 text-center font-medium">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() =>
-                          updateQuantity(item.id, item.quantity + 1)
-                        }
-                        className="p-1 hover:bg-gray-100 rounded-md transition-colors"
-                        disabled={!item.inStock}
-                      >
-                        <FiPlus className="text-gray-600" />
-                      </button>
-                    </div>
+                        {/* Quantity & Price & Remove */}
+                        <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4">
+                          {/* Quantity Controls */}
+                          <div className="flex items-center space-x-2 sm:space-x-3">
+                            <button
+                              onClick={() =>
+                                updateQuantity(item.id, item.quantity - 1)
+                              }
+                              className="p-1 hover:bg-gray-100 rounded-md transition-colors"
+                              disabled={!item.inStock}
+                            >
+                              <FiMinus className="text-gray-600 text-sm" />
+                            </button>
+                            <span className="w-6 sm:w-8 text-center font-medium text-sm sm:text-base">
+                              {item.quantity}
+                            </span>
+                            <button
+                              onClick={() =>
+                                updateQuantity(item.id, item.quantity + 1)
+                              }
+                              className="p-1 hover:bg-gray-100 rounded-md transition-colors"
+                              disabled={!item.inStock}
+                            >
+                              <FiPlus className="text-gray-600 text-sm" />
+                            </button>
+                          </div>
 
-                    {/* Price */}
-                    <div className="text-right">
-                      <p className="text-lg font-bold text-gray-900">
-                        ${(item.price * item.quantity).toFixed(2)}
-                      </p>
-                    </div>
+                          {/* Price */}
+                          <div className="text-right min-w-[70px] sm:min-w-[80px]">
+                            <p className="text-base sm:text-lg font-bold text-gray-900">
+                              ${(item.price * item.quantity).toFixed(2)}
+                            </p>
+                          </div>
 
-                    {/* Remove Button */}
-                    <button
-                      onClick={() => removeFromCart(item.id)}
-                      className="p-2 text-red-600 hover:bg-red-50 rounded-md transition-colors"
-                    >
-                      <FiTrash2 />
-                    </button>
+                          {/* Remove Button */}
+                          <button
+                            onClick={() => removeFromCart(item.id)}
+                            className="p-1.5 sm:p-2 text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                            aria-label="Remove item"
+                          >
+                            <FiTrash2 className="text-base sm:text-lg" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -142,12 +153,12 @@ const CartPage: React.FC = () => {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-6 sticky top-4">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">
+            <div className="bg-white rounded-lg shadow-md p-4 sm:p-5 md:p-6 lg:sticky lg:top-4">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">
                 Order Summary
               </h2>
 
-              <div className="space-y-3 mb-4">
+              <div className="space-y-2 sm:space-y-3 mb-3 sm:mb-4 text-sm sm:text-base">
                 <div className="flex justify-between">
                   <span className="text-gray-600">Subtotal</span>
                   <span className="font-medium">${subtotal.toFixed(2)}</span>
@@ -162,29 +173,29 @@ const CartPage: React.FC = () => {
                   <span className="text-gray-600">Tax</span>
                   <span className="font-medium">${tax.toFixed(2)}</span>
                 </div>
-                <hr className="my-4" />
-                <div className="flex justify-between text-lg font-bold">
+                <hr className="my-3 sm:my-4" />
+                <div className="flex justify-between text-base sm:text-lg font-bold">
                   <span>Total</span>
                   <span>${total.toFixed(2)}</span>
                 </div>
               </div>
 
               {shipping > 0 && subtotal < 35 && (
-                <p className="text-sm text-gray-600 mb-4">
+                <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4">
                   Add ${(35 - subtotal).toFixed(2)} more for free shipping!
                 </p>
               )}
 
               <button
                 onClick={handleCheckout}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 px-4 rounded-md font-semibold transition-colors mb-3"
+                className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2.5 sm:py-3 px-4 rounded-md text-sm sm:text-base font-semibold transition-colors mb-2 sm:mb-3"
               >
                 Proceed to Checkout
               </button>
 
               <button
                 onClick={handleContinueShopping}
-                className="w-full border border-gray-300 text-gray-700 py-3 px-4 rounded-md font-semibold hover:bg-gray-50 transition-colors"
+                className="w-full border border-gray-300 text-gray-700 py-2.5 sm:py-3 px-4 rounded-md text-sm sm:text-base font-semibold hover:bg-gray-50 transition-colors"
               >
                 Continue Shopping
               </button>
