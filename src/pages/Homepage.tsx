@@ -9,7 +9,8 @@ import FeaturesSection from "../components/FeaturesSection";
 import axios from "axios";
 
 interface Product {
-  id: number;
+  id: string | number;
+  _id?: string;
   name: string;
   price: number;
   image: string;
@@ -42,7 +43,7 @@ const Homepage: React.FC = () => {
   const featuredProducts = React.useMemo(
     () => [
       {
-        id: 1,
+        id: product[0]?._id || product[0]?.id || 1,
         name: product[0]?.name,
         price: product[0]?.price,
         originalPrice: 1299.99,
@@ -53,7 +54,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 2,
+        id: product[1]?._id || product[1]?.id || 2,
         name: product[1]?.name,
         price: product[1]?.price,
         originalPrice: 399.99,
@@ -63,7 +64,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 3,
+        id: product[2]?._id || product[2]?.id || 3,
         name: product[2]?.name,
         price: product[2]?.price,
         originalPrice: 999.99,
@@ -74,7 +75,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 4,
+        id: product[3]?._id || product[3]?.id || 4,
         name: product[3]?.name,
         price: 1099.99,
         originalPrice: 1199.99,
@@ -84,7 +85,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 5,
+        id: product[4]?._id || product[4]?.id || 5,
         name: product[4]?.name,
         price: 89.99,
         originalPrice: 109.99,
@@ -94,7 +95,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 6,
+        id: product[5]?._id || product[5]?.id || 6,
         name: product[5]?.name,
         price: 299.99,
         originalPrice: 379.99,
@@ -105,7 +106,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 7,
+        id: product[6]?._id || product[6]?.id || 7,
         name: product[6]?.name,
         price: 79.99,
         originalPrice: 99.99,
@@ -115,7 +116,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 8,
+        id: product[7]?._id || product[7]?.id || 8,
         name: product[7]?.name,
         price: 649.99,
         originalPrice: 749.99,
@@ -132,7 +133,7 @@ const Homepage: React.FC = () => {
   const dealProducts = React.useMemo(
     () => [
       {
-        id: 9,
+        id: product[8]?._id || product[8]?.id || 9,
         name: product[8]?.name,
         price: product[8]?.price,
         originalPrice: 179.99,
@@ -143,7 +144,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 10,
+        id: product[9]?._id || product[9]?.id || 10,
         name: product[9]?.name,
         price: product[9]?.price,
         originalPrice: 2499.99,
@@ -153,7 +154,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 11,
+        id: product[10]?._id || product[10]?.id || 11,
         name: product[10]?.name,
         price: product[10]?.price,
         originalPrice: 69.99,
@@ -164,7 +165,7 @@ const Homepage: React.FC = () => {
         freeShipping: true,
       },
       {
-        id: 12,
+        id: product[11]?._id || product[11]?.id || 12,
         name: product[11]?.name,
         price: product[11]?.price,
         originalPrice: 59.99,

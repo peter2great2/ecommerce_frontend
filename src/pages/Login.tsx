@@ -31,7 +31,8 @@ const Login: React.FC = () => {
     try {
       await login(email, password);
       toast.success("Login successful");
-      navigate("/homepage");
+      window.location.href = "/homepage";
+      // navigate("/homepage");
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "Login failed";
       setError(errorMessage);

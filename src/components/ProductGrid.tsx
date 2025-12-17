@@ -2,7 +2,7 @@ import React from "react";
 import ProductCard from "./ProductCard";
 
 interface Product {
-  id: number;
+  id: string | number;
   name: string;
   price: number;
   originalPrice?: number;

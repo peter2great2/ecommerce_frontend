@@ -6,7 +6,7 @@ import { useWishlist } from "../context/useWishlist";
 import { toast } from "react-toastify";
 
 interface Product {
-  id: number;
+  id: string | number;
   name: string;
   price: number;
   originalPrice?: number;

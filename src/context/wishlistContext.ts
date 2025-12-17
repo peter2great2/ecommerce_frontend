@@ -1,7 +1,7 @@
 import { createContext } from "react";
 
 export interface WishlistItem {
-  id: number;
+  id: string | number;
   name: string;
   price: number;
   originalPrice?: number;
@@ -15,8 +15,8 @@ export interface WishlistItem {
 export interface WishlistContextType {
   items: WishlistItem[];
   addToWishlist: (item: WishlistItem) => void;
-  removeFromWishlist: (id: number) => void;
-  isInWishlist: (id: number) => boolean;
+  removeFromWishlist: (id: string | number) => void;
+  isInWishlist: (id: string | number) => boolean;
   clearWishlist: () => void;
 }
 

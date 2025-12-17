@@ -11,6 +11,7 @@ import PromoBanner from "./PromoBanner";
 import { FiUserX } from "react-icons/fi";
 import { useUser } from "../context/useUser";
 import { useCart } from "../context/useCart";
+import { CartProvider } from "../context/cartProvider";
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

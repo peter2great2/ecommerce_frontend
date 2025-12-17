@@ -59,7 +59,7 @@ const HeroCarousel: React.FC = () => {
   };
 
   return (
-    <div className="relative h-64 md:h-96 lg:h-[500px] object-contain overflow-hidden bg-gray-200">
+    <div className="relative h-64 md:h-96 lg:h-[700px] object-contain overflow-hidden bg-gray-200">
       {/* Slides */}
       {slides.map((slide, index) => (
         <div

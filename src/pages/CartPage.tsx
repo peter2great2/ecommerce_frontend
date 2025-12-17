@@ -68,11 +68,17 @@ const CartPage: React.FC = () => {
                 >
                   <div className="flex items-center space-x-4">
                     {/* Product Image */}
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-20 h-20 object-cover rounded-md"
-                    />
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-20 h-20 object-cover rounded-md"
+                      />
+                    ) : (
+                      <div className="w-20 h-20 bg-gray-200 rounded-md flex items-center justify-center">
+                        <span className="text-gray-400 text-xs">No Image</span>
+                      </div>
+                    )}
 
                     {/* Product Details */}
                     <div className="flex-1">
