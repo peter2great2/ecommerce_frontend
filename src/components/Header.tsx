@@ -15,6 +15,7 @@ import { CartProvider } from "../context/cartProvider";
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { user, loading } = useUser();
   const { totalItems } = useCart();
 
@@ -24,11 +25,15 @@ const Header: React.FC = () => {
       <header className="bg-gray-900 text-white sticky top-0 z-50">
         {/* Top bar */}
         <div className="bg-gray-800 text-sm py-2">
-          <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
-            <div className="flex space-x-4">
-              <span>Free shipping on orders over $35</span>
-              <span>|</span>
-              <span>Customer Service: +2349137165829</span>
+          <div className="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center gap-y-2">
+            <div className="flex flex-wrap items-center gap-2 text-center md:text-left">
+              <span className="whitespace-nowrap">
+                Free shipping on orders over $35
+              </span>
+              <span className="hidden sm:inline">|</span>
+              <span className="whitespace-nowrap">
+                Customer Service: +2349137165829
+              </span>
             </div>
             <div className="flex space-x-4">
               <Link to="/account" className="hover:text-orange-500">
@@ -43,16 +48,16 @@ const Header: React.FC = () => {
 
         {/* Main header */}
         <div className="max-w-7xl mx-auto px-4 py-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap">
             {/* Logo */}
             <Link to="/homepage" className="flex items-center space-x-2">
               <div className="text-2xl font-bold text-orange-500">ShopHub</div>
               <div className="text-xs text-gray-300">.com</div>
             </Link>
 
-            {/* Search Bar */}
-            <div className="flex-1 max-w-2xl mx-8">
-              <div className="relative flex">
+            {/* Search Bar (hidden on small screens) */}
+            <div className="hidden md:flex flex-1 max-w-2xl mx-8">
+              <div className="relative flex w-full">
                 <select className="bg-gray-100 text-gray-900 px-3 py-2 rounded-l-md border-r border-gray-300 focus:outline-none">
                   <option>All</option>
                   <option>Electronics</option>
@@ -63,7 +68,7 @@ const Header: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Search products..."
-                  className="flex-1 px-4 py-2 text-gray-900 focus:outline-none"
+                  className="flex-1 px-4 py-2 text-gray-900 focus:outline-none rounded-none"
                 />
                 <button className="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-r-md transition-colors">
                   <FiSearch className="text-white" />
@@ -71,21 +76,51 @@ const Header: React.FC = () => {
               </div>
             </div>
 
+            {/* Mobile search toggle (visible on small screens) */}
+            <div className="md:hidden flex-1 px-4">
+              {isSearchOpen ? (
+                <div className="w-full">
+                  <div className="relative flex">
+                    <select className="bg-white text-gray-900 px-3 py-2 rounded-l-md border-r border-gray-300 focus:outline-none">
+                      <option>All</option>
+                    </select>
+                    <input
+                      type="text"
+                      placeholder="Search products..."
+                      className="flex-1 px-4 py-2 text-gray-900 focus:outline-none"
+                    />
+                    <button className="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-r-md transition-colors">
+                      <FiSearch className="text-white" />
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
             {/* Right side icons */}
-            <div className="flex items-center space-x-6">
+            <div className="flex items-center space-x-4">
+              {/* Mobile search icon */}
+              <button
+                onClick={() => setIsSearchOpen((s) => !s)}
+                className="md:hidden p-2 text-gray-200 hover:text-orange-500"
+                aria-label="Open search"
+              >
+                <FiSearch className="text-xl" />
+              </button>
+
               <Link
                 to="/wishlist"
                 className="flex flex-col items-center hover:text-orange-500 transition-colors"
               >
                 <FiUserX className="text-xl" />
-                <span className="text-xs">Admin</span>
+                <span className="text-xs hidden sm:block">Admin</span>
               </Link>
               <Link
                 to="/wishlist"
                 className="flex flex-col items-center hover:text-orange-500 transition-colors"
               >
                 <FiHeart className="text-xl" />
-                <span className="text-xs">Wishlist</span>
+                <span className="text-xs hidden sm:block">Wishlist</span>
               </Link>
 
               <Link
@@ -101,7 +136,9 @@ const Header: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <span className="text-xs font-semibold">Cart</span>
+                  <span className="text-xs font-semibold hidden sm:block">
+                    Cart
+                  </span>
                 </div>
               </Link>
               <Link
@@ -113,10 +150,15 @@ const Header: React.FC = () => {
                   {loading ? (
                     <span>Loading...</span>
                   ) : user ? (
-                    <span>Hello, {user.username || user.firstName}</span>
+                    <span className="hidden sm:inline">
+                      Hello, {user.username || user.firstName}
+                    </span>
                   ) : (
-                    <span>Sign in</span>
+                    <span className="hidden sm:inline">Sign in</span>
                   )}
+                  <span className="sm:hidden text-xs" aria-hidden>
+                    Account
+                  </span>
                 </div>
               </Link>
             </div>
