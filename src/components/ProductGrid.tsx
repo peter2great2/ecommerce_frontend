@@ -35,13 +35,17 @@ const ProductGrid: React.FC<ProductGridProps> = ({
             {title}
           </h2>
           {subtitle && (
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 font-medium">{subtitle}</p>
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 font-medium">
+              {subtitle}
+            </p>
           )}
         </div>
         {showViewAll && (
           <button className="text-orange-600 hover:text-orange-700 text-base sm:text-lg font-bold hover:underline transition-colors whitespace-nowrap flex items-center gap-2 group">
-            View all 
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+            View all
+            <span className="group-hover:translate-x-1 transition-transform">
+              →
+            </span>
           </button>
         )}
       </div>

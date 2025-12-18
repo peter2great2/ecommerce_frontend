@@ -14,8 +14,10 @@ const PromoBanner: React.FC = () => {
           <FiPercent className="text-base sm:text-lg md:text-2xl hidden sm:block" />
           <p className="text-center text-xs sm:text-sm md:text-base lg:text-lg font-bold sm:font-extrabold">
             <span className="hidden sm:inline">🎉 New Year Sale: </span>
-            <span className="text-yellow-100 drop-shadow-lg">Up to 75% OFF</span> on
-            Electronics & Fashion
+            <span className="text-yellow-100 drop-shadow-lg">
+              Up to 75% OFF
+            </span>{" "}
+            on Electronics & Fashion
             <span className="hidden md:inline">
               {" "}
               | 🚚 Free shipping on orders $35+
