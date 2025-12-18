@@ -3,7 +3,9 @@ import { FiPlus, FiMinus, FiTrash2, FiShoppingBag } from "react-icons/fi";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useCart } from "../context/useCart";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const CartPage: React.FC = () => {
   const {
@@ -22,8 +24,38 @@ const CartPage: React.FC = () => {
     navigate("/");
   };
 
-  const handleCheckout = () => {
-    navigate("/checkout");
+  const handleCheckout = async () => {
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/api/order/checkout",
+        {},
+        { withCredentials: true }
+      );
+      const orderId = response.data.order._id;
+      console.log("Order ID:", orderId);
+
+      // Initialize payment with the orderId
+      const paymentResponse = await axios.post(
+        "http://localhost:3000/api/payment/initialize",
+        { orderId },
+        { withCredentials: true }
+      );
+      console.log("Payment Response:", paymentResponse.data);
+      if (paymentResponse.data && paymentResponse.data.data.payment_link) {
+        window.location.href = paymentResponse.data.data.payment_link;
+      } else {
+        console.error("No payment link received:", paymentResponse.data);
+        alert("Failed to initialize payment. Please try again.");
+      }
+    } catch (error) {
+      console.error("Checkout error:", error);
+      if (axios.isAxiosError(error)) {
+        console.error("Error response:", error.response?.data);
+        alert(
+          error.response?.data?.message || "An error occurred during checkout"
+        );
+      }
+    }
   };
 
   if (cartItems.length === 0) {
