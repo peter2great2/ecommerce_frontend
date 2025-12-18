@@ -22,9 +22,9 @@ const Header: React.FC = () => {
   return (
     <>
       <PromoBanner />
-      <header className="bg-gray-900 text-white sticky top-0 z-50">
+      <header className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white sticky top-0 z-50 shadow-xl">
         {/* Top bar */}
-        <div className="bg-gray-800 text-xs sm:text-sm py-2">
+        <div className="bg-gray-800/80 backdrop-blur-sm text-xs sm:text-sm py-2 border-b border-gray-700">
           <div className="max-w-7xl mx-auto px-2 sm:px-4 flex flex-wrap justify-between items-center gap-y-2">
             <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-center md:text-left w-full sm:w-auto justify-center sm:justify-start">
               <span className="whitespace-nowrap text-[10px] sm:text-xs md:text-sm">
@@ -58,18 +58,20 @@ const Header: React.FC = () => {
             {/* Logo */}
             <Link
               to="/homepage"
-              className="flex items-center space-x-1 sm:space-x-2 flex-shrink-0"
+              className="flex items-center space-x-1 sm:space-x-2 flex-shrink-0 group"
             >
-              <div className="text-lg sm:text-xl md:text-2xl font-bold text-orange-500">
+              <div className="text-xl sm:text-2xl md:text-3xl font-black bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 text-transparent bg-clip-text animate-gradient">
                 ShopHub
               </div>
-              <div className="text-[10px] sm:text-xs text-gray-300">.com</div>
+              <div className="text-xs sm:text-sm text-gray-400 group-hover:text-orange-400 transition-colors">
+                .com
+              </div>
             </Link>
 
             {/* Search Bar (hidden on small screens) */}
             <div className="hidden md:flex flex-1 max-w-xl lg:max-w-2xl mx-4 lg:mx-8">
-              <div className="relative flex w-full">
-                <select className="bg-gray-100 text-gray-900 px-2 lg:px-3 py-2 text-xs lg:text-sm rounded-l-md border-r border-gray-300 focus:outline-none">
+              <div className="relative flex w-full shadow-lg rounded-lg overflow-hidden">
+                <select className="bg-gray-100 text-gray-900 px-2 lg:px-3 py-2.5 text-xs lg:text-sm border-r border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500">
                   <option>All</option>
                   <option>Electronics</option>
                   <option>Clothing</option>
@@ -78,10 +80,10 @@ const Header: React.FC = () => {
                 </select>
                 <input
                   type="text"
-                  placeholder="Search products..."
-                  className="flex-1 px-2 lg:px-4 py-2 text-sm lg:text-base text-gray-900 focus:outline-none rounded-none"
+                  placeholder="Search for products, brands and more..."
+                  className="flex-1 px-3 lg:px-4 py-2.5 text-sm lg:text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500"
                 />
-                <button className="bg-orange-500 hover:bg-orange-600 px-3 lg:px-4 py-2 rounded-r-md transition-colors">
+                <button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-4 lg:px-5 py-2.5 transition-all duration-300 hover:shadow-lg">
                   <FiSearch className="text-white text-lg lg:text-xl" />
                 </button>
               </div>
@@ -184,12 +186,12 @@ const Header: React.FC = () => {
         </div>
 
         {/* Navigation Menu */}
-        <nav className="bg-gray-800 border-t border-gray-700">
+        <nav className="bg-gray-800/90 backdrop-blur-sm border-t border-gray-700">
           <div className="max-w-7xl mx-auto px-2 sm:px-4">
-            <div className="flex items-center space-x-4 sm:space-x-6 lg:space-x-8 py-2 overflow-x-auto scrollbar-hide">
+            <div className="flex items-center space-x-4 sm:space-x-6 lg:space-x-8 py-2.5 overflow-x-auto scrollbar-hide">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="flex items-center space-x-1 hover:text-orange-500 transition-colors whitespace-nowrap text-xs sm:text-sm"
+                className="flex items-center space-x-1.5 hover:text-orange-400 transition-colors whitespace-nowrap text-xs sm:text-sm font-semibold px-2 py-1 rounded-md hover:bg-gray-700/50"
               >
                 <FiMenu />
                 <span className="hidden sm:inline">All Categories</span>
@@ -246,9 +248,9 @@ const Header: React.FC = () => {
 
         {/* Mobile Categories Menu */}
         {isMenuOpen && (
-          <div className="lg:hidden bg-gray-700 border-t border-gray-600">
-            <div className="max-w-7xl mx-auto px-2 sm:px-4 py-3 sm:py-4">
-              <div className="grid grid-cols-2 gap-2 text-sm">
+          <div className="lg:hidden bg-gradient-to-b from-gray-700 to-gray-800 border-t border-gray-600 shadow-2xl">
+            <div className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-5">
+              <div className="grid grid-cols-2 gap-3 text-sm">
                 <Link
                   to="/deals"
                   className="hover:text-orange-500 transition-colors py-2"

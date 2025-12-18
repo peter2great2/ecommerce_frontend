@@ -81,36 +81,36 @@ const CategoryGrid: React.FC = () => {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 md:py-12">
-      <div className="text-center mb-6 sm:mb-8">
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1 sm:mb-2">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
+      <div className="text-center mb-8 sm:mb-10 md:mb-12">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-2 sm:mb-3 bg-gradient-to-r from-gray-900 via-orange-600 to-gray-900 text-transparent bg-clip-text">
           Shop by Category
         </h2>
-        <p className="text-sm sm:text-base text-gray-600">
+        <p className="text-base sm:text-lg md:text-xl text-gray-600 font-medium">
           Discover millions of products across these popular categories
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6 lg:gap-8">
         {categories.map((category) => (
           <Link
             key={category.id}
             to={category.link}
-            className="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
+            className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border border-gray-100 hover:border-orange-200"
           >
-            <div className="relative overflow-hidden">
+            <div className="relative overflow-hidden bg-gradient-to-br from-gray-50 to-white">
               <img
                 src={"" + category.image}
                 alt={category.name}
-                className="w-full h-28 sm:h-32 md:h-40 object-cover group-hover:scale-110 transition-transform duration-300"
+                className="w-full h-32 sm:h-36 md:h-44 lg:h-48 object-cover group-hover:scale-110 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
             </div>
-            <div className="p-3 sm:p-4 text-center">
-              <h3 className="text-sm sm:text-base font-semibold text-gray-900 group-hover:text-orange-600 transition-colors">
+            <div className="p-4 sm:p-5 text-center bg-gradient-to-b from-white to-gray-50 group-hover:from-orange-50 group-hover:to-white transition-all duration-300">
+              <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors mb-1">
                 {category.name}
               </h3>
-              <p className="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">
+              <p className="text-xs sm:text-sm md:text-base text-gray-600 font-medium">
                 {category.itemCount.toLocaleString()} items
               </p>
             </div>

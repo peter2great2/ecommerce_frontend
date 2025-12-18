@@ -97,18 +97,18 @@ const CartPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
       <Header />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 md:py-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-6 md:mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 md:py-10">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 sm:mb-8 md:mb-10 bg-gradient-to-r from-gray-900 via-orange-600 to-gray-900 text-transparent bg-clip-text">
           Shopping Cart
         </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
               {cartItems.map((item) => (
                 <div
                   key={item.id}
@@ -199,8 +199,8 @@ const CartPage: React.FC = () => {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-4 sm:p-5 md:p-6 lg:sticky lg:top-4">
-              <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">
+            <div className="bg-white rounded-2xl shadow-lg p-5 sm:p-6 md:p-8 lg:sticky lg:top-4 border border-gray-100">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4 sm:mb-6 pb-3 border-b-2 border-orange-500">
                 Order Summary
               </h2>
 
@@ -235,7 +235,7 @@ const CartPage: React.FC = () => {
               <button
                 onClick={handleCheckout}
                 disabled={isLoading}
-                className="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-orange-400 disabled:cursor-not-allowed text-white py-2.5 sm:py-3 px-4 rounded-md text-sm sm:text-base font-semibold transition-colors mb-2 sm:mb-3 flex items-center justify-center gap-2"
+                className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 disabled:from-orange-400 disabled:to-red-400 disabled:cursor-not-allowed text-white py-3 sm:py-4 px-4 rounded-xl text-base sm:text-lg font-bold transition-all duration-300 mb-3 sm:mb-4 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 {isLoading ? (
                   <>
@@ -249,7 +249,7 @@ const CartPage: React.FC = () => {
 
               <button
                 onClick={handleContinueShopping}
-                className="w-full border border-gray-300 text-gray-700 py-2.5 sm:py-3 px-4 rounded-md text-sm sm:text-base font-semibold hover:bg-gray-50 transition-colors"
+                className="w-full border-2 border-gray-300 hover:border-orange-500 text-gray-700 hover:text-orange-600 py-3 sm:py-4 px-4 rounded-xl text-base sm:text-lg font-bold hover:bg-orange-50 transition-all duration-300 transform hover:scale-105"
               >
                 Continue Shopping
               </button>

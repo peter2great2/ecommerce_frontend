@@ -27,26 +27,27 @@ const ProductGrid: React.FC<ProductGridProps> = ({
   showViewAll = true,
 }) => {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 md:py-12">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-3">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 sm:mb-10 gap-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1 sm:mb-2">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-2 sm:mb-3 bg-gradient-to-r from-gray-900 via-orange-600 to-gray-900 text-transparent bg-clip-text">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-sm sm:text-base text-gray-600">{subtitle}</p>
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 font-medium">{subtitle}</p>
           )}
         </div>
         {showViewAll && (
-          <button className="text-orange-600 hover:text-orange-700 text-sm sm:text-base font-semibold hover:underline transition-colors whitespace-nowrap">
-            View all →
+          <button className="text-orange-600 hover:text-orange-700 text-base sm:text-lg font-bold hover:underline transition-colors whitespace-nowrap flex items-center gap-2 group">
+            View all 
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
           </button>
         )}
       </div>
 
       {/* Product Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 md:gap-6 lg:gap-7">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

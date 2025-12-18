@@ -59,63 +59,63 @@ const HeroCarousel: React.FC = () => {
   };
 
   return (
-    <div className="relative h-48 sm:h-64 md:h-80 lg:h-96 xl:h-[500px] 2xl:h-[600px] object-contain overflow-hidden bg-gray-200">
+    <div className="relative h-64 sm:h-80 md:h-96 lg:h-[500px] xl:h-[550px] 2xl:h-[650px] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 shadow-xl">
       {/* Slides */}
       {slides.map((slide, index) => (
         <div
           key={slide.id}
-          className={`absolute inset-0 transition-transform duration-500 ease-in-out ${
+          className={`absolute inset-0 transition-all duration-700 ease-in-out ${
             index === currentSlide
-              ? "transform translate-x-0"
+              ? "transform translate-x-0 opacity-100"
               : index < currentSlide
-              ? "transform -translate-x-full"
-              : "transform translate-x-full"
+              ? "transform -translate-x-full opacity-0"
+              : "transform translate-x-full opacity-0"
           }`}
         >
           <div
             className="w-full h-full bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: `url(${slide.image})` }}
           >
-            <div className="absolute inset-0 bg-opacity-30"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
             <div className="relative h-full flex items-center justify-center px-4 sm:px-6">
-              <div className="text-center text-white max-w-xs sm:max-w-xl md:max-w-2xl">
-                <h1 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-2 sm:mb-3 md:mb-4">
+              <div className="text-center text-white max-w-xs sm:max-w-xl md:max-w-2xl lg:max-w-3xl animate-fade-in">
+                <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold mb-3 sm:mb-4 md:mb-6 drop-shadow-2xl leading-tight">
                   {slide.title}
                 </h1>
-                <p className="text-xs sm:text-sm md:text-lg lg:text-xl xl:text-2xl mb-4 sm:mb-6 md:mb-8">
+                <p className="text-sm sm:text-base md:text-xl lg:text-2xl xl:text-3xl mb-5 sm:mb-7 md:mb-10 drop-shadow-lg font-medium">
                   {slide.subtitle}
                 </p>
-                <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 sm:px-6 md:px-8 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base lg:text-lg rounded-md font-semibold transition-colors duration-200">
+                <button className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white px-6 sm:px-8 md:px-10 lg:px-12 py-2.5 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg lg:text-xl rounded-full font-bold transition-all duration-300 shadow-2xl hover:shadow-orange-500/50 hover:scale-105 transform">
                   {slide.buttonText}
                 </button>
               </div>
             </div>
           </div>
         </div>
-      ))}
-
+      ))}{" "}
       {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full p-1 sm:p-2 transition-all duration-200"
+        className="absolute left-3 sm:left-5 md:left-6 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 sm:p-3 md:p-4 transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-110 backdrop-blur-sm"
       >
-        <FiChevronLeft className="text-lg sm:text-xl md:text-2xl" size={24} />
+        <FiChevronLeft className="text-xl sm:text-2xl md:text-3xl" size={28} />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full p-1 sm:p-2 transition-all duration-200"
+        className="absolute right-3 sm:right-5 md:right-6 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 sm:p-3 md:p-4 transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-110 backdrop-blur-sm"
       >
-        <FiChevronRight className="text-lg sm:text-xl md:text-2xl" size={24} />
+        <FiChevronRight className="text-xl sm:text-2xl md:text-3xl" size={28} />
       </button>
-
       {/* Indicators */}
-      <div className="absolute bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-1.5 sm:space-x-2">
+      <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 sm:space-x-3">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-200 ${
-              index === currentSlide ? "bg-white" : "bg-white bg-opacity-50"
+            className={`h-2.5 sm:h-3 md:h-3.5 rounded-full transition-all duration-300 ${
+              index === currentSlide
+                ? "bg-white w-8 sm:w-10 md:w-12 shadow-lg"
+                : "bg-white/50 hover:bg-white/75 w-2.5 sm:w-3 md:w-3.5"
             }`}
           />
         ))}

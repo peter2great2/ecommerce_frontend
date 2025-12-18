@@ -12,33 +12,41 @@ import {
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white">
       {/* Back to top */}
       <div
-        className="bg-gray-700 hover:bg-gray-600 text-center py-3 cursor-pointer transition-colors"
+        className="bg-gradient-to-r from-gray-700 via-gray-600 to-gray-700 hover:from-orange-600 hover:via-red-600 hover:to-orange-600 text-center py-4 cursor-pointer transition-all duration-300 font-semibold text-sm sm:text-base shadow-lg"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >
-        Back to top
+        ↑ Back to top ↑
       </div>
 
       {/* Main footer content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 md:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-12">
           {/* Company Info */}
           <div className="text-center sm:text-left">
-            <h3 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 text-orange-500">
+            <h3 className="text-xl sm:text-2xl font-black mb-4 sm:mb-5 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 text-transparent bg-clip-text">
               ShopHub
             </h3>
-            <p className="text-gray-300 mb-4 text-sm sm:text-base">
+            <p className="text-gray-300 mb-5 sm:mb-6 text-sm sm:text-base leading-relaxed">
               Your one-stop destination for quality products at unbeatable
               prices. We're committed to providing exceptional customer service
               and fast delivery.
             </p>
-            <div className="flex space-x-4 justify-center sm:justify-start">
-              <FiFacebook className="text-lg sm:text-xl hover:text-orange-500 cursor-pointer transition-colors" />
-              <FiTwitter className="text-lg sm:text-xl hover:text-orange-500 cursor-pointer transition-colors" />
-              <FiInstagram className="text-lg sm:text-xl hover:text-orange-500 cursor-pointer transition-colors" />
-              <FiYoutube className="text-lg sm:text-xl hover:text-orange-500 cursor-pointer transition-colors" />
+            <div className="flex space-x-4 sm:space-x-5 justify-center sm:justify-start">
+              <div className="p-2 sm:p-2.5 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-orange-500 hover:to-red-500 transition-all duration-300 cursor-pointer transform hover:scale-110 shadow-lg">
+                <FiFacebook className="text-lg sm:text-xl" />
+              </div>
+              <div className="p-2 sm:p-2.5 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-orange-500 hover:to-red-500 transition-all duration-300 cursor-pointer transform hover:scale-110 shadow-lg">
+                <FiTwitter className="text-lg sm:text-xl" />
+              </div>
+              <div className="p-2 sm:p-2.5 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-orange-500 hover:to-red-500 transition-all duration-300 cursor-pointer transform hover:scale-110 shadow-lg">
+                <FiInstagram className="text-lg sm:text-xl" />
+              </div>
+              <div className="p-2 sm:p-2.5 bg-gray-800 rounded-full hover:bg-gradient-to-r hover:from-orange-500 hover:to-red-500 transition-all duration-300 cursor-pointer transform hover:scale-110 shadow-lg">
+                <FiYoutube className="text-lg sm:text-xl" />
+              </div>
             </div>
           </div>
 
