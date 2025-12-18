@@ -1,5 +1,11 @@
 import React from "react";
-import { FiPlus, FiMinus, FiTrash2, FiShoppingBag } from "react-icons/fi";
+import {
+  FiPlus,
+  FiMinus,
+  FiTrash2,
+  FiShoppingBag,
+  FiLoader,
+} from "react-icons/fi";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useCart } from "../context/useCart";
@@ -8,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const CartPage: React.FC = () => {
+  const [isLoading, setIsLoading] = useState(false);
   const {
     items: cartItems,
     updateQuantity,
@@ -25,6 +32,7 @@ const CartPage: React.FC = () => {
   };
 
   const handleCheckout = async () => {
+    setIsLoading(true);
     try {
       const response = await axios.post(
         "http://localhost:3000/api/order/checkout",
@@ -41,11 +49,16 @@ const CartPage: React.FC = () => {
         { withCredentials: true }
       );
       console.log("Payment Response:", paymentResponse.data);
+
+      // Wait for 2 seconds before redirecting
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
       if (paymentResponse.data && paymentResponse.data.data.payment_link) {
         window.location.href = paymentResponse.data.data.payment_link;
       } else {
         console.error("No payment link received:", paymentResponse.data);
         alert("Failed to initialize payment. Please try again.");
+        setIsLoading(false);
       }
     } catch (error) {
       console.error("Checkout error:", error);
@@ -55,6 +68,7 @@ const CartPage: React.FC = () => {
           error.response?.data?.message || "An error occurred during checkout"
         );
       }
+      setIsLoading(false);
     }
   };
 
@@ -220,9 +234,17 @@ const CartPage: React.FC = () => {
 
               <button
                 onClick={handleCheckout}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2.5 sm:py-3 px-4 rounded-md text-sm sm:text-base font-semibold transition-colors mb-2 sm:mb-3"
+                disabled={isLoading}
+                className="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-orange-400 disabled:cursor-not-allowed text-white py-2.5 sm:py-3 px-4 rounded-md text-sm sm:text-base font-semibold transition-colors mb-2 sm:mb-3 flex items-center justify-center gap-2"
               >
-                Proceed to Checkout
+                {isLoading ? (
+                  <>
+                    <FiLoader className="animate-spin text-lg" />
+                    Processing...
+                  </>
+                ) : (
+                  "Proceed to Checkout"
+                )}
               </button>
 
               <button
