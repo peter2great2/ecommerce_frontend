@@ -16,56 +16,65 @@ const CategoryGrid: React.FC = () => {
     {
       id: 1,
       name: "Electronics",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRSyG5pltRD3oh2ziX5aoZnlBgEE0N1F1EIA&s",
+
       link: "/electronics",
       itemCount: 15420,
     },
     {
       id: 2,
       name: "Fashion",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSHThnjpRg0wmattWf5B1wE58NHh4DqgjI9Q&s",
       link: "/fashion",
       itemCount: 28750,
     },
     {
       id: 3,
       name: "Home & Kitchen",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxCwbTlg2yUCFXJsDfVCuHX53-L0K15bRbIQ&s",
       link: "/home",
       itemCount: 12890,
     },
     {
       id: 4,
       name: "Books",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUvpG2U9ZTdAv5-DiKr-D7gRU-zXDmHttYYQ&s",
       link: "/books",
       itemCount: 45680,
     },
     {
       id: 5,
       name: "Sports & Outdoors",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBaDv1OmJQMB4OKn6KDa9CaVl-IXULHxtFMQ&s",
       link: "/sports",
       itemCount: 9340,
     },
     {
       id: 6,
       name: "Beauty & Health",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQok8e0_bU_5cKPE1e7yrMfqrjon5RqnySaA&s",
       link: "/beauty",
       itemCount: 18760,
     },
     {
       id: 7,
       name: "Toys & Games",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTGCiHO-dYmt4cwVG5wrSSrcP3FrPFrub1uQ&s",
       link: "/toys",
       itemCount: 7250,
     },
     {
       id: 8,
       name: "Automotive",
-      image: sample2,
+      image:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuFiIicxjvUnO_tyuBbkwqL2Y4jbi0Jxtkuw&s",
       link: "/automotive",
       itemCount: 11230,
     },
@@ -91,7 +100,7 @@ const CategoryGrid: React.FC = () => {
           >
             <div className="relative overflow-hidden">
               <img
-                src={category.image}
+                src={"" + category.image}
                 alt={category.name}
                 className="w-full h-28 sm:h-32 md:h-40 object-cover group-hover:scale-110 transition-transform duration-300"
               />
